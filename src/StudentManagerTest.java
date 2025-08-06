@@ -59,31 +59,58 @@ public class StudentManagerTest {
                 )
         );
     }
-
-    @ParameterizedTest(name = "Add student - {0}")
-    @MethodSource("addStudentTestCases")
-    void testAddStudent(TestCase testCase) {
-        provideInput(testCase.input());
-        studentManager.addStudent();
+    @Test
+    @DisplayName("Test direct addStudent method - valid input")
+    void testAddStudentDirect() {
+        studentManager.addStudent("S001", "John Doe", 85.5);
         String output = outputStream.toString();
-        Assertions.assertTrue(output.contains(testCase.expectedOutput()));
+        Assertions.assertTrue(output.contains("Student added successfully"));
     }
 
     @Test
-    @DisplayName("Test adding duplicate student")
-    void testAddDuplicateStudent() {
-        // First addition
-        String input1 = "S001\nJohn Doe\n85.5\n";
-        provideInput(input1);
-        studentManager.addStudent();
+    @DisplayName("Test addStudent with empty ID")
+    void testAddStudentEmptyId() {
+        studentManager.addStudent("", "John Doe", 85.5);
+        String output = outputStream.toString();
+        Assertions.assertTrue(output.contains("ID cannot be empty"));
+    }
+
+    @Test
+    @DisplayName("Test addStudent with empty name")
+    void testAddStudentEmptyName() {
+        studentManager.addStudent("S001", "", 85.5);
+        String output = outputStream.toString();
+        Assertions.assertTrue(output.contains("Name cannot be empty"));
+    }
+
+    @Test
+    @DisplayName("Test addStudent with duplicate ID")
+    void testAddStudentDuplicateId() {
+        // Add first student
+        studentManager.addStudent("S001", "John Doe", 85.5);
         outputStream.reset();
 
-        // Second addition with same ID
-        String input2 = "S001\nJane Doe\n90.0\n";
-        provideInput(input2);
-        studentManager.addStudent();
+        // Try to add student with same ID
+        studentManager.addStudent("S001", "Jane Doe", 90.0);
         String output = outputStream.toString();
-
         Assertions.assertTrue(output.contains("Student with this ID already exists"));
+    }
+
+    @ParameterizedTest(name = "Test addStudent with marks = {0}")
+    @MethodSource("marksTestCases")
+    void testAddStudentMarks(double marks, String expectedMessage) {
+        studentManager.addStudent("S001", "John Doe", marks);
+        String output = outputStream.toString();
+        Assertions.assertTrue(output.contains(expectedMessage));
+    }
+
+    private static Stream<org.junit.jupiter.params.provider.Arguments> marksTestCases() {
+        return Stream.of(
+                org.junit.jupiter.params.provider.Arguments.of(-1.0, "Marks must be between 0 and 100"),
+                org.junit.jupiter.params.provider.Arguments.of(101.0, "Marks must be between 0 and 100"),
+                org.junit.jupiter.params.provider.Arguments.of(0.0, "Student added successfully"),
+                org.junit.jupiter.params.provider.Arguments.of(100.0, "Student added successfully"),
+                org.junit.jupiter.params.provider.Arguments.of(85.5, "Student added successfully")
+        );
     }
 }

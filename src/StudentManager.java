@@ -4,10 +4,32 @@ public class StudentManager {
     private Map<String, Student> students = new HashMap<>();
     private Scanner scanner = new Scanner(System.in);
 
-    public void addStudent() {
+    public void inputStudent() {
+        System.out.print("Enter ID: ");
+        String id = scanner.nextLine().trim();
+
+        System.out.print("Enter name: ");
+        String name = scanner.nextLine().trim();
+
+        System.out.print("Enter marks (0-100): ");
+        double marks;
         try {
-            System.out.print("Enter ID: ");
-            String id = scanner.nextLine().trim();
+                marks = Double.parseDouble(scanner.nextLine().trim());
+                if (marks < 0 || marks > 100) {
+                    System.out.println("Marks must be between 0 and 100.");
+                    return;
+                }
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid marks format.");
+            return;
+        }
+
+        addStudent(id, name, marks);
+    }
+
+    public void addStudent(String id, String name, double marks) {
+        try {
+
             if (id.isEmpty()) {
                 System.out.println("ID cannot be empty.");
                 return;
@@ -17,23 +39,9 @@ public class StudentManager {
                 return;
             }
 
-            System.out.print("Enter name: ");
-            String name = scanner.nextLine().trim();
+
             if (name.isEmpty()) {
                 System.out.println("Name cannot be empty.");
-                return;
-            }
-
-            System.out.print("Enter marks (0-100): ");
-            double marks;
-            try {
-                marks = Double.parseDouble(scanner.nextLine().trim());
-                if (marks < 0 || marks > 100) {
-                    System.out.println("Marks must be between 0 and 100.");
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid marks format.");
                 return;
             }
 

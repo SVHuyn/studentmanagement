@@ -15,7 +15,7 @@ public class Main {
             choice = sc.nextInt(); sc.nextLine(); // consume newline
 
             switch (choice) {
-                case 1 -> manager.addStudent();
+                case 1 -> manager.inputStudent();
                 case 2 -> manager.editStudent();
                 case 3 -> manager.deleteStudent();
                 case 4 -> manager.searchStudent();
